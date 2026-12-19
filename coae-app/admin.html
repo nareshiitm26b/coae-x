@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CoAE X – Admin</title>
+<meta name="claude:search" content="Admin page of CoAE X, a private app for a small group of friends, designed for a desktop screen. Members table with names, user ids, dates of birth and profile pictures, the live admin post and message, and a Posts tab to upload the five default pictures, today's post and today's message. Dark navy with glowing blue outlines.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060c20">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--blue:#2aa3ff;--sky:#5fd3ff;--sun:#ffd93b;--muted:#8fb4ff;--navy:linear-gradient(180deg,#111f55,#0a1438);--glow:rgba(42,163,255,.45);--serif:"EB Garamond",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:#060c20;background-image:radial-gradient(70% 36% at 50% 0,rgba(42,120,255,.30),transparent 70%),radial-gradient(50% 40% at 95% 95%,rgba(100,70,255,.2),transparent 70%);background-attachment:fixed;color:#f2f6ff;font:400 18px/1.4 var(--sans)}
+button,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:1360px;margin:0 auto;padding:36px 56px 70px}
+.ah{display:flex;justify-content:space-between;align-items:flex-start;gap:30px}
+h1{margin:0;font:500 64px/1.05 var(--serif)}
+h1 .x{color:var(--sky)}
+.ul{display:block;height:2px;width:520px;max-width:100%;margin-top:12px;background:linear-gradient(90deg,var(--blue),transparent)}
+.clk{text-align:right;font:400 26px/1.2 var(--serif);margin-top:16px}
+.clk small{display:block;margin-top:4px;font:400 17px var(--sans);color:var(--muted)}
+.tabs{display:flex;gap:18px;margin:34px 0 28px}
+.tb{font:500 24px var(--serif);padding:8px 38px;border-radius:12px;border:0;cursor:pointer;background:#0d1840;box-shadow:0 0 0 2px #1d3a8a;transition:box-shadow .2s}
+.tb.on{background:var(--navy);box-shadow:0 0 0 2px var(--blue),0 0 18px var(--glow)}
+.grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);gap:40px;align-items:start}
+h2{margin:0 0 16px;font:500 32px var(--serif)}
+label.l{display:block;margin:0 0 12px;font:400 28px var(--serif)}
+.newm{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.newm input{flex:1;min-width:220px;height:50px;border:0;border-radius:12px;background:#0d1840;box-shadow:0 0 0 2px var(--blue);padding:0 16px;outline:none}
+.btn{height:50px;padding:0 24px;border:0;border-radius:12px;background:var(--sun);color:#0b1220;font:600 17px var(--sans);cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.code{font:600 20px var(--sans);letter-spacing:2px;color:var(--sun)}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--navy);border-radius:18px;box-shadow:0 0 0 2px var(--blue),0 0 22px var(--glow);overflow:hidden}
+th{font:500 26px var(--serif);text-align:left;padding:18px;border-bottom:1px solid #1d3a8a}
+td{padding:14px 18px;border-bottom:1px solid #1d3a8a;font-size:19px;vertical-align:middle}
+th+th,td+td{border-left:1px solid #1d3a8a}
+tr:last-child td{border-bottom:0}
+td small{display:block;color:var(--muted);font-size:14px}
+.pf{width:72px;height:72px;border-radius:16px;box-shadow:0 0 0 2px var(--blue);background:#5a606c;overflow:hidden;display:block}
+.pf svg,.pf img{width:100%;height:100%;object-fit:cover;display:block}
+.box{background:var(--navy);border-radius:18px;box-shadow:0 0 0 2px var(--blue),0 0 22px var(--glow);padding:20px 22px;margin-bottom:28px}
+.box h3{margin:0 0 12px;font:500 28px var(--serif)}
+.pv{aspect-ratio:364/314;border-radius:12px;background:#0a1438 center/cover no-repeat;box-shadow:0 0 0 1px #1d3a8a;display:grid;place-items:center;color:var(--muted);font-size:16px;text-align:center;padding:12px}
+.box p{margin:12px 0 0;color:var(--muted);font-size:16px}
+.box .msgt{color:#f2f6ff;font-size:19px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.up{display:block;width:min(100%,460px);height:76px;border:0;border-radius:14px;background:var(--navy);box-shadow:0 0 0 2px var(--blue),0 0 18px var(--glow);font:500 32px var(--serif);cursor:pointer;margin-bottom:16px;transition:transform .15s}
+.up:active:not(:disabled){transform:scale(.98)}
+.up:disabled{opacity:.45;cursor:not-allowed}
+.defs{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:38px;min-height:92px}
+.slot{position:relative;width:92px;height:92px;border-radius:14px;background:#0a1438 center/cover no-repeat;box-shadow:0 0 0 2px #1d3a8a;display:grid;place-items:center;color:#4a62a8;font-size:14px}
+.slot.on{box-shadow:0 0 0 2px var(--blue)}
+.slot b{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;background:#ff5a6a;color:#fff;display:grid;place-items:center;font-size:15px;cursor:pointer;border:0;padding:0}
+.spv{width:min(100%,460px);aspect-ratio:364/314;border-radius:14px;background:#0a1438 center/cover no-repeat;box-shadow:0 0 0 2px #1d3a8a;display:grid;place-items:center;color:#4a62a8;font-size:16px}
+.spv.on{box-shadow:0 0 0 2px var(--blue)}
+textarea{display:block;width:min(100%,520px);height:380px;border:0;border-radius:14px;background:#0d1840;box-shadow:0 0 0 2px var(--blue);padding:18px 20px;font:400 20px/1.5 var(--sans);resize:vertical;outline:none}
+textarea:disabled{opacity:.7}
+.note{margin:16px 0 0;color:var(--muted);font-size:17px;min-height:26px}
+.note.warn{color:var(--sun)}
+#post{margin-top:18px;height:56px;padding:0 34px;font-size:19px}
+.hint{color:var(--muted);font-size:15px;margin:-6px 0 22px}
+@media (max-width:980px){.wrap{padding:24px 20px 60px}.grid{grid-template-columns:1fr}h1{font-size:46px}.ah{flex-direction:column}.clk{text-align:left}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="ah">
+    <div><h1><span class="x">X</span>CoAEians</h1><i class="ul"></i></div>
+    <div class="clk">Time and date :<small id="clk"></small><button id="out" class="btn" style="height:34px;margin-top:10px;padding:0 16px;font-size:14px;background:#0d1840;color:#fff;box-shadow:0 0 0 2px #1d3a8a">Log out</button></div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tb on" data-t="mem">Members</button>
+    <button class="tb" data-t="pos">Posts</button>
+  </nav>
+
+  <section id="mem">
+    <div class="grid">
+      <div>
+        <h2>Members</h2>
+        <div class="newm">
+          <input id="nn" type="text" maxlength="40" placeholder="Private name of the new member">
+          <button class="btn" id="mk" disabled>Create code</button>
+          <span class="code" id="cd"></span><button class="btn" id="cp" hidden style="background:#0d1840;color:#fff;box-shadow:0 0 0 2px var(--blue)">Copy</button>
+        </div>
+        <table>
+          <thead><tr><th>Name</th><th>user id</th><th>date of birth</th><th>profile</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <aside>
+        <div class="box"><h3>Admin post :</h3><div class="pv" id="apv">Default pictures are showing</div><p id="aps"></p></div>
+        <div class="box"><h3>Message :</h3><p class="msgt" id="amsg">No message today</p></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="pos" hidden>
+    <div class="grid">
+      <div>
+        <h2>Posts</h2>
+        <label class="l">default post upload</label>
+        <button class="up" id="upD">Upload</button>
+        <div class="defs" id="defs"></div>
+        <label class="l">your post for today</label>
+        <button class="up" id="upS">Upload</button>
+        <div class="spv" id="sp">No picture chosen</div>
+        <label class="l" style="margin-top:38px">daily photo limit</label>
+        <div class="newm"><input id="cap" type="number" min="0" max="5000" style="max-width:140px"><button class="btn" id="capb">Save</button></div>
+        <p class="note" id="capi"></p>
+      </div>
+      <div>
+        <label class="l" style="margin-top:46px">your message for today</label>
+        <textarea id="sm" placeholder="text your message"></textarea>
+        <button class="btn" id="post" disabled>Post for 24 hours</button>
+        <p class="note" id="lock"></p>
+      </div>
+    </div>
+  </section>
+</div>
+<div id="login" hidden style="position:fixed;inset:0;z-index:50;background:#060c20;display:grid;place-items:center;padding:20px">
+  <form id="lf" style="width:min(100%,420px);background:var(--navy);border-radius:20px;box-shadow:0 0 0 2px var(--blue),0 0 30px var(--glow);padding:30px 28px;display:grid;gap:14px">
+    <h2 style="margin:0;font:500 38px var(--serif)"><span style="color:var(--sky)">X</span>CoAEians admin</h2>
+    <input id="le" type="email" placeholder="Admin email" autocomplete="username" required style="height:52px;border:0;border-radius:12px;background:#0d1840;box-shadow:0 0 0 2px var(--blue);padding:0 16px;outline:none">
+    <input id="lp" type="password" placeholder="Password" autocomplete="current-password" required style="height:52px;border:0;border-radius:12px;background:#0d1840;box-shadow:0 0 0 2px var(--blue);padding:0 16px;outline:none">
+    <button class="btn" type="submit" style="height:52px">Log in</button><p id="lerr" class="note" style="margin:0"></p>
+  </form></div>
+<input type="file" id="fD" accept="image/*" multiple hidden>
+<input type="file" id="fS" accept="image/*" hidden>
+
+<script src="supabase.js"></script>
+<script src="coae-config.js"></script>
+<script src="coae-api.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var CF=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',weekday:'short',day:'2-digit',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true});
+var PERSON='<svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#5a606c"/><circle cx="24" cy="18" r="8.500" fill="#f5f7fa"/><path d="M8 46c0-10 7-16 16-16s16 6 16 16z" fill="#f5f7fa"/></svg>';
+var members=[],defs=[],special=null,bdays=[],cap={open:true,used:0,cap:120,mb:0},pendingBlob=null,pendingUrl=null,timer=null;
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pad(n){return String(n).padStart(2,'0')}
+function shrink(f,max,q){return new Promise(function(ok,no){
+  var img=new Image(),u=URL.createObjectURL(f);
+  img.onload=function(){var s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?ok(b):no(new Error('Could not read the picture'))},'image/webp',q)};
+  img.onerror=function(){no(new Error('Could not read the picture'))};img.src=u;
+})}
+function say(id,t,warn){var n=$(id);n.textContent=t;n.className='note'+(warn?' warn':'')}
+
+/* ---- login ---- */
+function showLogin(m){$('login').hidden=false;$('lerr').textContent=m||''}
+$('lf').addEventListener('submit',function(e){
+  e.preventDefault();$('lerr').textContent='Signing in…';
+  COAE.adminLogin($('le').value.trim(),$('lp').value).then(boot).catch(function(err){$('lerr').textContent=COAE.msg(err)});
+});
+$('out').addEventListener('click',function(){COAE.adminLogout().then(function(){location.reload()})});
+function boot(){
+  COAE.me().then(function(p){
+    if(!p||!p.is_admin){COAE.adminLogout&&COAE.adminLogout();showLogin(p?'This account is not the admin.':'');return}
+    $('login').hidden=true;loadAll();setInterval(loadAll,60000);setInterval(tick,1000);tick();
+  }).catch(function(err){showLogin(COAE.msg(err))});
+}
+
+/* ---- load everything ---- */
+function loadAll(){
+  return Promise.all([COAE.adminMembers(),COAE.defaults(),COAE.activeSpecial(),COAE.birthdays(),COAE.canPost()]).then(function(a){
+    members=a[0];defs=a[1];special=a[2];bdays=a[3];cap=a[4];
+    rows();drawDefs();live();$('cap').value=cap.cap;
+    $('capi').textContent='Used today: '+cap.used+' of '+cap.cap+'. Storage in use: '+cap.mb+' MB.';
+  }).catch(function(err){say('lock',COAE.msg(err),true)});
+}
+function tick(){$('clk').textContent=CF.format(new Date())+' IST';live()}
+
+/* ---- tabs ---- */
+Array.prototype.forEach.call(document.querySelectorAll('.tb'),function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.tb').forEach(function(x){x.classList.toggle('on',x===b)});
+    $('mem').hidden=b.dataset.t!=='mem';$('pos').hidden=b.dataset.t!=='pos';
+  });
+});
+
+/* ---- members ---- */
+function fmt(d){if(!d)return '';var q=d.split('-');return q[2]+'/'+q[1]+'/'+q[0]}
+function rows(){
+  $('rows').innerHTML=members.map(function(m){
+    var sub=m.code?'<small>code: <span class="code" style="font-size:15px">'+esc(m.code)+'</span></small>':(m.username?'<small><a href="#" class="nc" data-id="'+m.id+'" style="color:#8fb4ff">give a new code</a></small>':'');
+    return '<tr><td>'+esc(m.private_name)+sub+'</td><td>'+(m.username?esc(m.username):'<small>not joined yet</small>')+'</td><td>'+esc(fmt(m.dob))+'</td><td><span class="pf">'+(m.photo_path?'<img alt="" src="'+COAE.url(m.photo_path)+'">':PERSON)+'</span></td></tr>';
+  }).join('')||'<tr><td colspan="4"><small>No members yet. Create the first code above.</small></td></tr>';
+}
+$('nn').addEventListener('input',function(){$('mk').disabled=!this.value.trim()});
+$('mk').addEventListener('click',function(){
+  var b=this;b.disabled=true;
+  COAE.adminCreate($('nn').value.trim()).then(function(c){$('cd').textContent=c;$('cp').hidden=false;$('nn').value='';return loadAll()}).catch(function(e){alert(COAE.msg(e))});
+});
+$('rows').addEventListener('click',function(e){
+  var a=e.target.closest('.nc');if(!a)return;e.preventDefault();
+  if(!confirm('Give a new code? That person will be logged out and must enter the new code.'))return;
+  COAE.adminNewCode(a.dataset.id).then(function(c){$('cd').textContent=c;$('cp').hidden=false;return loadAll()}).catch(function(err){alert(COAE.msg(err))});
+});
+$('cp').addEventListener('click',function(){var c=$('cd').textContent;if(navigator.clipboard)navigator.clipboard.writeText(c);var b=this;b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)});
+
+/* ---- the five default pictures ---- */
+function drawDefs(){
+  var by={};defs.forEach(function(d){by[d.slot]=d});
+  var h='';for(var i=1;i<=5;i++){h+=by[i]?'<div class="slot on" style="background-image:url('+COAE.url(by[i].image_path)+')"><b data-s="'+i+'" title="Remove">×</b></div>':'<div class="slot">'+i+'</div>'}
+  $('defs').innerHTML=h;$('upD').disabled=defs.length>=5;
+}
+$('upD').addEventListener('click',function(){$('fD').click()});
+$('fD').addEventListener('change',function(){
+  var fs=Array.prototype.slice.call(this.files);this.value='';
+  var used={};defs.forEach(function(d){used[d.slot]=1});var free=[];for(var i=1;i<=5;i++)if(!used[i])free.push(i);
+  fs=fs.slice(0,free.length);$('upD').disabled=true;
+  fs.reduce(function(p,f,i){return p.then(function(){return shrink(f,1080,.78).then(function(b){return COAE.setDefault(free[i],b)})})},Promise.resolve())
+    .then(loadAll).catch(function(e){alert(COAE.msg(e));loadAll()});
+});
+$('defs').addEventListener('click',function(e){
+  var b=e.target.closest('b');if(!b)return;var s=+b.dataset.s,d=defs.filter(function(x){return x.slot===s})[0];
+  COAE.removeDefault(s,d&&d.image_path).then(loadAll).catch(function(err){alert(COAE.msg(err))});
+});
+
+/* ---- today's post and message (locked for 24 hours) ---- */
+$('upS').addEventListener('click',function(){$('fS').click()});
+$('fS').addEventListener('change',function(){
+  var f=this.files[0];this.value='';if(!f)return;
+  shrink(f,1080,.78).then(function(b){pendingBlob=b;if(pendingUrl)URL.revokeObjectURL(pendingUrl);pendingUrl=URL.createObjectURL(b);live()}).catch(function(e){alert(COAE.msg(e))});
+});
+$('sm').addEventListener('input',live);
+$('post').addEventListener('click',function(){
+  if(!pendingBlob)return;this.disabled=true;
+  COAE.postSpecial(pendingBlob,$('sm').value.trim()).then(function(){pendingBlob=null;return loadAll()}).catch(function(e){say('lock',COAE.msg(e),true);loadAll()});
+});
+function live(){
+  var on=!!special&&special.exp>Date.now();
+  $('apv').style.backgroundImage=on?'url('+special.img+')':'';$('apv').textContent=on?'':'Default pictures are showing';
+  var left=on?special.exp-Date.now():0;
+  $('aps').textContent=on?'Live. Ends in '+pad(Math.floor(left/36e5))+':'+pad(Math.floor(left%36e5/6e4))+':'+pad(Math.floor(left%6e4/1e3)):'';
+  $('amsg').textContent=on&&special.msg?special.msg:'No message today';
+  var shown=on?special.img:pendingUrl;
+  $('sp').style.backgroundImage=shown?'url('+shown+')':'';$('sp').textContent=shown?'':'No picture chosen';$('sp').classList.toggle('on',!!shown);
+  $('upS').disabled=on;$('sm').disabled=on;if(on)$('sm').value=special.msg;
+  var blocked=bdays.length>0&&!on;
+  $('post').disabled=on||blocked||!pendingBlob;
+  if(on)say('lock','Locked for 24 hours. It cannot be changed until it ends.');
+  else if(blocked)say('lock','Birthday today: '+bdays.map(function(b){return b.username}).join(', ')+'. Posting is paused for today.',true);
+  else if(!$('lock').classList.contains('warn')||pendingBlob)say('lock',pendingBlob?'Ready. The post and message stay live for 24 hours.':'Choose a picture to post for today.');
+}
+
+/* ---- daily photo limit ---- */
+$('capb').addEventListener('click',function(){
+  var n=parseInt($('cap').value,10);if(isNaN(n)||n<0||n>5000){alert('Enter a number from 0 to 5000');return}
+  COAE.setCap(n).then(loadAll).catch(function(e){alert(COAE.msg(e))});
+});
+boot();
+})();
+
+</script>
+</body>
+</html>
